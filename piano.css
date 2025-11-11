@@ -1,0 +1,78 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #333;
+    font-family: sans-serif;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 30px;
+}
+
+.keyboard {
+    display: flex;
+    position: relative;
+    padding: 20px;
+    background-color: #111;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 白鍵のスタイル */
+.white-key {
+    width: 60px;
+    height: 300px;
+    background-color: white;
+    border: 1px solid #333;
+    border-radius: 0 0 5px 5px;
+    cursor: pointer;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10px;
+    font-size: 1.2em;
+    z-index: 1; /* 黒鍵より手前に表示 */
+    transition: background-color 0.05s ease;
+    user-select: none;
+}
+
+.white-key:active, .white-key.active {
+    background-color: #ddd;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4) inset;
+    transform: translateY(2px);
+}
+
+/* 黒鍵のスタイル */
+.black-key {
+    position: relative;
+    width: 40px;
+    height: 180px;
+    background-color: black;
+    margin: 0 -20px 0 -20px; /* 白鍵の上に重ねる */
+    border-radius: 0 0 3px 3px;
+    cursor: pointer;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 2; /* 白鍵より奥に表示 */
+    transition: background-color 0.05s ease;
+    user-select: none;
+}
+
+/* 続けて黒鍵が並ばないように間にスペースを作る */
+.white-key:nth-child(5), .white-key:nth-child(12) {
+    margin-right: 20px; /* ミとシの後 */
+}
+.white-key:nth-child(8) {
+    margin-left: 0; /* ファの前 */
+}
+
+.black-key:active, .black-key.active {
+    background-color: #222;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) inset;
+    transform: translateY(2px);
+}
